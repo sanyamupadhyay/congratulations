@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Congratulations Arishta!</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #fbc2eb, #a6c1ee);
+      color: #fff;
+      overflow-x: hidden;
+    }
+
+    .hero {
+      text-align: center;
+      padding: 100px 20px;
+      position: relative;
+    }
+
+    .hero h1 {
+      font-size: 3.5em;
+      animation: glow 2s infinite alternate;
+    }
+
+    .hero p {
+      font-size: 1.5em;
+      margin-top: 20px;
+      animation: fadeIn 3s ease-in-out;
+    }
+
+    @keyframes glow {
+      from { text-shadow: 0 0 10px #fff, 0 0 20px #ff69b4; }
+      to { text-shadow: 0 0 20px #fff, 0 0 40px #ff1493; }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    .confetti, .hearts {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .confetti span, .hearts span {
+      position: absolute;
+      width: 10px;
+      height: 10px;
+      animation: fall 5s linear infinite;
+    }
+
+    .hearts span {
+      width: 20px;
+      height: 20px;
+      background: transparent;
+      color: #ff69b4;
+      font-size: 20px;
+    }
+
+    @keyframes fall {
+      to {
+        transform: translateY(100vh) rotate(360deg);
+        opacity: 0;
+      }
+    }
+
+    .message {
+      text-align: center;
+      margin: 50px auto;
+      font-size: 1.8em;
+      max-width: 600px;
+      line-height: 1.6;
+      background: rgba(255,255,255,0.2);
+      padding: 20px;
+      border-radius: 15px;
+      box-shadow: 0 0 20px rgba(255,255,255,0.5);
+    }
+
+    .footer {
+      text-align: center;
+      padding: 20px;
+      font-size: 1.2em;
+      background: rgba(255,255,255,0.1);
+    }
+
+    .btn {
+      display: block;
+      margin: 30px auto;
+      padding: 15px 30px;
+      font-size: 1.2em;
+      background: #ff69b4;
+      border: none;
+      border-radius: 30px;
+      color: #fff;
+      cursor: pointer;
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    .btn:hover {
+      transform: scale(1.1);
+      box-shadow: 0 0 20px #fff, 0 0 40px #ff69b4;
+    }
+
+    .quote {
+      text-align: center;
+      font-size: 1.5em;
+      margin-top: 20px;
+      display: none;
+      animation: fadeIn 2s ease-in-out;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="hero">
+    <h1>🎉 Congratulations, Arishta! 🎉</h1>
+    <p>You successfully completed your assignment today!</p>
+  </div>
+
+  <div class="message">
+    🌟 Keep shining, Arishta! This is just the beginning of your journey.  
+    Every step forward makes you stronger, smarter, and more amazing.  
+    Believe in yourself, because the world is waiting for your brilliance. 💖
+  </div>
+
+  <button class="btn" onclick="showQuote()">✨ Reveal a Surprise ✨</button>
+  <div class="quote" id="quote"></div>
+
+  <div class="footer">
+    Made with love & creativity ✨
+  </div>
+
+  <div class="confetti"></div>
+  <div class="hearts"></div>
+
+  <script>
+    // Generate confetti
+    const confettiContainer = document.querySelector('.confetti');
+    for (let i = 0; i < 100; i++) {
+      const confetti = document.createElement('span');
+      confetti.style.left = Math.random() * 100 + 'vw';
+      confetti.style.top = Math.random() * -100 + 'px';
+      confetti.style.background = `hsl(${Math.random()*360}, 100%, 75%)`;
+      confetti.style.animationDuration = (Math.random() * 3 + 2) + 's';
+      confettiContainer.appendChild(confetti);
+    }
+
+    // Floating hearts
+    const heartsContainer = document.querySelector('.hearts');
+    for (let i = 0; i < 30; i++) {
+      const heart = document.createElement('span');
+      heart.innerHTML = '💖';
+      heart.style.left = Math.random() * 100 + 'vw';
+      heart.style.top = Math.random() * -100 + 'px';
+      heart.style.animationDuration = (Math.random() * 4 + 3) + 's';
+      heartsContainer.appendChild(heart);
+    }
+
+    // Surprise message
+    function showQuote() {
+      const quoteBox = document.getElementById('quote');
+      quoteBox.innerHTML = "Please have this tea for completing your assignment 🍵";
+      quoteBox.style.display = 'block';
+    }
+  </script>
+
+</body>
+</html>
